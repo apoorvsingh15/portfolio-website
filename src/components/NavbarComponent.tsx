@@ -23,6 +23,7 @@ export default function NavbarComponent({ darkMode, toggleTheme }: NavbarProps):
           <li><a href="#about">About</a></li>
           <li><a href="#services">Services</a></li>
           <li><a href="#game">Game</a></li>
+          <li><a href="/jugaad/">Jugaad Truck</a></li>
           <li><a href="#stats">Stats</a></li>
           <li><a href="#blogs">Blogs</a></li>
         </ul>
@@ -59,6 +60,7 @@ export default function NavbarComponent({ darkMode, toggleTheme }: NavbarProps):
         <a href="#about" onClick={closeMenu}>About</a>
         <a href="#services" onClick={closeMenu}>Services</a>
         <a href="#game" onClick={closeMenu}>Game</a>
+        <a href="/jugaad/" onClick={closeMenu}>Jugaad Truck</a>
         <a href="#stats" onClick={closeMenu}>Stats</a>
         <a href="#blogs" onClick={closeMenu}>Blogs</a>
         <a

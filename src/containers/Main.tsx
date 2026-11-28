@@ -157,6 +157,29 @@ export default function Main(): React.JSX.Element {
       {/* Shimmer divider */}
       <div className="shimmer-divider" />
 
+      {/* Featured project: my game on Google Play */}
+      <section className="featured-section" id="featured">
+        <div className="section-header reveal">
+          <span className="section-tag">Featured Project</span>
+          <h2>My Game on Google Play</h2>
+        </div>
+        <a className="featured-card reveal" href="/jugaad/">
+          <img src="/jugaad/feature.webp" alt="Jugaad Truck vs Zombies" width="1024" height="500" loading="lazy" />
+          <div className="featured-body">
+            <span className="game-badge">🎮 Unity · C# · Android</span>
+            <h3>Jugaad Truck vs Zombies</h3>
+            <p>
+              A desi zombie tower-defense game I designed, built and launched on Google Play: build a jugaad tower
+              on Rani the truck, arm it with mirchi flamers and Diwali rockets, and smash desi zombie bosses.
+            </p>
+            <span className="featured-link">See the game <i className="fas fa-arrow-right" /></span>
+          </div>
+        </a>
+      </section>
+
+      {/* Shimmer divider */}
+      <div className="shimmer-divider" />
+
       {/* Skills */}
       <SkillBar />
 
