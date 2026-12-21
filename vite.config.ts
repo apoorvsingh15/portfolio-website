@@ -5,10 +5,11 @@ export default defineConfig({
   plugins: [react()],
   build: {
     rollupOptions: {
-      // Two pages: the portfolio (/) and the Jugaad Truck vs Zombies game page (/jugaad/)
+      // Three pages: the portfolio (/) and the game pages for Jugaad Truck vs Zombies (/jugaad/) and Sand Sort (/sandsort/)
       input: {
         main: 'index.html',
         jugaad: 'jugaad/index.html',
+        sandsort: 'sandsort/index.html',
       },
     },
   },
