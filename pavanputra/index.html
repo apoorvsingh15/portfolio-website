@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#a3310f" />
+    <title>Pavanputra: The Hanuman Game | Coming soon</title>
+    <meta name="description" content="Pavanputra: The Hanuman Game is coming soon to Android and iPhone. Leave your email and get the download link on launch day." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://beingapoorv.netlify.app/pavanputra/" />
+    <meta property="og:title" content="Pavanputra: The Hanuman Game" />
+    <meta property="og:description" content="Coming soon to Google Play and the App Store. Get the link on launch day." />
+    <meta property="og:image" content="https://beingapoorv.netlify.app/pavanputra/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://beingapoorv.netlify.app/pavanputra/" />
+    <link rel="icon" type="image/png" href="/pavanputra/icon.png" />
+    <link rel="apple-touch-icon" href="/pavanputra/icon.png" />
+    <link rel="preload" as="image" href="/pavanputra/title.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link href="https://fonts.googleapis.com/css2?family=Eczar:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/pavanputra/pavanputra.css" />
+  </head>
+  <body>
+    <div class="scene" aria-hidden="true">
+      <picture>
+        <source media="(max-aspect-ratio: 1/1)" srcset="/pavanputra/sunrise_tall.webp" />
+        <img class="sky" src="/pavanputra/sunrise_wide.webp" alt="" />
+      </picture>
+      <canvas class="embers"></canvas>
+      <div class="clouds"></div>
+    </div>
+
+    <main>
+      <h1 class="logo">
+        <span class="logo-art"><img src="/pavanputra/title.webp" width="1600" height="242" alt="Pavanputra" /></span>
+        <span class="logo-sub">The Hanuman Game</span>
+      </h1>
+
+      <section class="card" aria-labelledby="lead">
+        <!-- Plain HTML on purpose: Netlify only finds forms that are in the page file itself, not ones drawn by React. -->
+        <form id="signup" name="pavanputra-launch" method="POST" data-netlify="true" data-netlify-honeypot="website">
+          <input type="hidden" name="form-name" value="pavanputra-launch" />
+          <input type="hidden" name="source" value="direct" />
+          <p class="trap"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label></p>
+
+          <p class="soon">Coming soon</p>
+          <h2 id="lead">Get it on launch day</h2>
+          <p class="text">Leave your email and we'll send you the download link the day the game is out.</p>
+
+          <fieldset>
+            <legend>I play on</legend>
+            <label class="chip">
+              <input type="radio" name="device" value="Android" required />
+              <span>
+                <svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="pl"><path d="M16 8Q16 3 21 5L88 45Q95 50 88 55L21 95Q16 97 16 92Z" /></clipPath></defs><g clip-path="url(#pl)"><path d="M10 0V100L57 50Z" fill="#00c4ff" /><path d="M10-4 57 50 72 35Z" fill="#00e07a" /><path d="M10 104 57 50 72 65Z" fill="#ff3a48" /><path d="M57 50 71 34 100 50 71 66Z" fill="#ffce1f" /></g></svg>
+                Android
+              </span>
+            </label>
+            <label class="chip">
+              <input type="radio" name="device" value="iPhone or iPad" />
+              <span>
+                <svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="ap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1ac8fc" /><stop offset="1" stop-color="#1d6ff2" /></linearGradient></defs><rect x="4" y="4" width="92" height="92" rx="21" fill="url(#ap)" /><g stroke="#fff" stroke-width="7.6" stroke-linecap="round"><path d="M54 24 34.5 58M46 24 72 69M22 60H60M70 60H78M29.5 68.5 27 73" /></g></svg>
+                iPhone or iPad
+              </span>
+            </label>
+          </fieldset>
+
+          <div class="row">
+            <label class="hidden" for="email">Email address</label>
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Your email" maxlength="200" required />
+            <button type="submit">Tell me on launch day</button>
+          </div>
+          <p class="error" role="alert" hidden></p>
+          <p class="small">We'll only email you about Pavanputra, and you can leave any time. Under&nbsp;18? Ask a parent to sign up for you.</p>
+        </form>
+
+        <div id="done" tabindex="-1" hidden>
+          <p class="soon">You're on the list</p>
+          <h2>See you on launch day</h2>
+          <p class="text">We'll email you the download link the day Pavanputra is out.</p>
+          <button type="button" id="share">Tell a friend</button>
+          <button type="button" id="again" class="link">Use a different email</button>
+        </div>
+      </section>
+
+      <!-- Add the YouTube address here once the trailer is up, for example data-url="https://youtu.be/xxxx". The button stays hidden until then. -->
+      <a class="trailer" id="trailer" data-url="" target="_blank" rel="noopener" hidden>Watch the trailer</a>
+      <footer>A game by BiggBee Studios</footer>
+    </main>
+    <script type="module" src="/src/pavanputra/main.ts"></script>
+  </body>
+</html>

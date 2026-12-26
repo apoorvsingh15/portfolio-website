@@ -1,0 +1,77 @@
+/* Pavanputra: title-only launch page. Colours come from the trailer's end card. */
+:root { --cream: #fff3d6; --gold: #ffce6e; --wine: #4a0f0a; --plate: rgba(28, 9, 8, 0.86); --line: rgba(255, 206, 110, 0.6); }
+* { box-sizing: border-box; margin: 0; }
+html { background: #a3310f; -webkit-text-size-adjust: 100%; }
+body { min-height: 100vh; min-height: 100svh; overflow-x: hidden; color: var(--cream); font: 500 17px/1.45 'Eczar', Georgia, serif; -webkit-font-smoothing: antialiased; }
+[hidden] { display: none !important; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.trap { position: absolute; left: -9999px; }
+
+.scene { position: fixed; inset: 0; overflow: hidden; }
+.sky { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.embers { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* one painted strip, mirrored so the loop has no seam */
+.clouds { position: absolute; left: 0; bottom: -1px; height: clamp(84px, 15vh, 170px); width: calc(clamp(84px, 15vh, 170px) * 13.1095 * 2); background: url('/pavanputra/clouds.webp') 0 0 / 50% 100% repeat-x; animation: drift 240s linear infinite; }
+@keyframes drift { to { transform: translate3d(-50%, 0, 0); } }
+
+main { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; padding: max(20px, calc(29svh - 96px)) 20px calc(18px + env(safe-area-inset-bottom)); }
+
+.logo { width: min(860px, 66vw, 104svh); text-align: center; font-weight: 700; }
+.logo-art { position: relative; display: block; }
+.logo-art img { display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 14px rgba(60, 12, 4, 0.45)); }
+/* a slow light crossing the letters, as in the trailer */
+.logo-art::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 42%, rgba(255, 250, 225, 0.75) 50%, transparent 58%) 160% 0 / 260% 100% no-repeat; -webkit-mask: url('/pavanputra/title_gold.webp') 0 0 / 100% 100%; mask: url('/pavanputra/title_gold.webp') 0 0 / 100% 100%; animation: sweep 9s ease-in-out 1.2s infinite; }
+@keyframes sweep { 0% { background-position: 160% 0; } 24%, 100% { background-position: -60% 0; } }
+.logo-sub { display: block; margin-top: 0.5em; padding-left: 0.3em; font-size: clamp(15px, min(2.3vw, 3.6svh), 31px); line-height: 1.1; letter-spacing: 0.3em; text-transform: uppercase; color: var(--cream); -webkit-text-stroke: 0.22em #35120c; paint-order: stroke fill; }
+
+.logo { margin-bottom: 20px; }
+.card { width: min(600px, 100%); margin-top: auto; padding: 22px 28px 20px; border: 1.5px solid var(--line); border-radius: 18px; background: var(--plate); box-shadow: 0 14px 40px rgba(40, 8, 4, 0.45); text-align: center; }
+.soon { font-weight: 700; font-size: 14px; letter-spacing: 0.24em; padding-left: 0.24em; text-transform: uppercase; color: var(--gold); }
+h2 { font-size: 30px; line-height: 1.15; font-weight: 700; margin-top: 2px; }
+.text, .small { text-wrap: balance; }
+.text { margin-top: 4px; }
+fieldset { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; padding: 0; border: 0; min-width: 0; }
+legend { float: left; margin-right: 4px; padding: 0; font-weight: 600; }
+.chip { position: relative; cursor: pointer; }
+.chip input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.chip span { display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 6px 16px; border: 1.5px solid rgba(255, 206, 110, 0.38); border-radius: 12px; font-weight: 600; line-height: 1; white-space: nowrap; transition: background 0.15s, border-color 0.15s; }
+.chip svg { width: 21px; height: 21px; flex: none; }
+.chip input:checked + span { background: rgba(255, 206, 110, 0.2); border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+.row { display: flex; gap: 10px; margin-top: 14px; }
+.row input { flex: 1; min-width: 0; min-height: 50px; padding: 8px 16px; border: 1.5px solid transparent; border-radius: 12px; background: #fff6e2; color: #35120c; font: 500 17px/1.2 'Eczar', Georgia, serif; }
+.row input::placeholder { color: #8a5b45; opacity: 1; }
+button, .trailer { min-height: 50px; padding: 10px 22px; border: 0; border-radius: 12px; background: linear-gradient(#ffdc7c, #f2a02c); color: var(--wine); font: 700 17px/1.2 'Eczar', Georgia, serif; box-shadow: 0 3px 0 #7a2410; cursor: pointer; white-space: nowrap; transition: filter 0.15s, transform 0.08s; }
+button:hover, .trailer:hover { filter: brightness(1.07); }
+button:active { transform: translateY(2px); }
+button:disabled { filter: saturate(0.5) brightness(0.85); cursor: default; }
+.row input:focus-visible, button:focus-visible, .trailer:focus-visible, .chip input:focus-visible + span { outline: 3px solid #fff; outline-offset: 2px; }
+.error { margin-top: 10px; font-weight: 600; color: #ffc9b0; }
+.small { margin-top: 12px; font-size: 14px; line-height: 1.4; color: rgba(255, 243, 214, 0.82); }
+#done { padding: 14px 0 10px; outline: none; }
+#done button { margin-top: 16px; }
+#done .link { display: block; margin: 8px auto 0; min-height: 44px; background: none; box-shadow: none; color: var(--gold); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.trailer { display: inline-flex; align-items: center; margin-top: 16px; text-decoration: none; }
+footer { margin-top: 14px; padding: 4px 14px; border-radius: 99px; background: rgba(28, 9, 8, 0.62); font-size: 14px; font-weight: 600; }
+
+@media (max-aspect-ratio: 1/1) {
+  /* the picture is taller than the screen, so the sun sits behind the title and the clouds stay at the bottom */
+  .sky { top: -12%; height: 114%; object-position: 50% 42%; }
+  main { padding-top: max(22px, min(40svh - 192px, 25svh - 70px)); }
+  .logo { width: min(90vw, 640px); }
+  .logo-sub { font-size: clamp(14px, 4.1vw, 28px); letter-spacing: 0.24em; }
+}
+@media (max-width: 560px) {
+  main { padding-left: 14px; padding-right: 14px; }
+  .card { padding: 18px 16px 16px; }
+  h2 { font-size: 26px; }
+  .text { font-size: 16px; }
+  fieldset { flex-wrap: wrap; }
+  legend { float: none; width: 100%; margin: 0 0 6px; text-align: center; }
+  fieldset .chip { flex: 1; }
+  .chip span { justify-content: center; padding: 6px 10px; }
+  .row { flex-direction: column; }
+  .row input { flex: none; text-align: center; }
+}
+@media (max-width: 350px) { .chip span { gap: 6px; padding: 6px; font-size: 15px; } .chip svg { width: 18px; height: 18px; } }
+@media (max-height: 620px) and (min-aspect-ratio: 1/1) { main { padding-top: 22px; } .logo { width: min(560px, 60vw); } }
+@media (prefers-reduced-motion: reduce) { .clouds, .logo-art::after { animation: none; } .embers { display: none; } }
